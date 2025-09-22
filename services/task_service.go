@@ -46,7 +46,43 @@ func CreateTask() {
 
 // Func to delete a task by ID
 func DeleteTask() {
-	fmt.Println(("Work in progress"))
+	if !HelperCheck() {
+		return
+	}
+
+	// Create variable to store task ID to be deleted
+	var delete_id int
+
+	// Input task ID to be deleted from user
+	fmt.Print("Enter task ID to be deleted : ")
+	_, err := fmt.Scanln(&delete_id)
+
+	// Error handling for user input
+	if err != nil {
+		fmt.Println("[ERROR] Invalid input :", err)
+		return
+	}
+
+	// Loop to find the task by ID and delete it from the task list
+	for i, task := range task_list {
+		fmt.Println(i)
+		if task.ID == delete_id {
+			// Delete the task from the task list using append and slicing method
+			// Get all left side task [:i] and right side task [i+1:] and append them to be a new task list without the deleted task by using ...
+			task_list = append(task_list[:i], task_list[i+1:]...)
+			fmt.Println("========================================")
+			fmt.Printf("[INFO] Task %s deleted\n", task.Title)
+
+			// Readjust the Number of ID
+			for j := range task_list {
+				task_list[j].ID = j + 1
+			}
+			return
+		}
+
+		// If task ID not found, print error message
+		fmt.Printf("[ERROR] Task ID %d not found\n", delete_id)
+	}
 }
 
 // Func to update a task by ID (example mark as done)
