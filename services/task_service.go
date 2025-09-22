@@ -65,7 +65,6 @@ func DeleteTask() {
 
 	// Loop to find the task by ID and delete it from the task list
 	for i, task := range task_list {
-		fmt.Println(i)
 		if task.ID == delete_id {
 			// Delete the task from the task list using append and slicing method
 			// Get all left side task [:i] and right side task [i+1:] and append them to be a new task list without the deleted task by using ...
