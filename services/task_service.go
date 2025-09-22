@@ -51,14 +51,63 @@ func DeleteTask() {
 
 // Func to update a task by ID (example mark as done)
 func UpdateTask() {
-	fmt.Println(("Work in progress"))
+	// Check if there are no tasks in the task list
+	if !HelperCheck() {
+		return
+	}
+
+	// Create variable to store task ID to be updated
+	var update_id int
+
+	// Input task ID to be updated from user
+	fmt.Print("Enter task ID to be marked as done : ")
+	_, err := fmt.Scanln(&update_id)
+
+	// Error handling for user input
+	if err != nil {
+		fmt.Println("[ERROR] Invalid input :", err)
+		return
+	}
+
+	// Loop to find the task by ID and update its status to true or can be toggled to false
+	for i, task := range task_list {
+		if task.ID == update_id {
+			// if elif method
+			// if task_list[i].Done == "❌" {
+			// 	task_list[i].Done = "✅"
+			// 	fmt.Println("========================================")
+			// 	fmt.Printf("[INFO] Task %s marked as done\n", task.Title)
+			// 	return
+			// } else if task_list[i].Done == "✅" {
+			// 	task_list[i].Done = "❌"
+			// 	fmt.Println("========================================")
+			// 	fmt.Printf("[INFO] Task %s marked as not done\n", task.Title)
+			// 	return
+			// }
+			// Case method -> prefer this more clean
+			switch task_list[i].Done {
+			case "❌":
+				task_list[i].Done = "✅"
+				fmt.Println("========================================")
+				fmt.Printf("[INFO] Task %s marked as done\n", task.Title)
+				return
+			case "✅":
+				task_list[i].Done = "❌"
+				fmt.Println("========================================")
+				fmt.Printf("[INFO] Task %s marked as not done\n", task.Title)
+				return
+			}
+		}
+	}
+
+	// If task ID not found, print error message
+	fmt.Printf("[ERROR] Task ID %d not found\n", update_id)
 }
 
 // func to view all tasks
 func ViewTasks() {
-	// Count the number of tasks in the task list, if zero print no tasks available
-	if len(task_list) == 0 {
-		fmt.Println("[INFO] No tasks available.")
+	// Check if there are no tasks in the task list
+	if !HelperCheck() {
 		return
 	}
 
@@ -75,12 +124,20 @@ func ViewTasks() {
 }
 
 func CountTasks() {
-	// Count the number of tasks in the task list, if zero print no tasks available
-	if len(task_list) == 0 {
-		fmt.Println("[INFO] No tasks available.")
+	// Check if there are no tasks in the task list
+	if !HelperCheck() {
 		return
 	}
 
 	// Print the total number of tasks
 	fmt.Printf("[INFO] Total tasks : %d\n", len(task_list))
+}
+
+func HelperCheck() bool {
+	// Count the number of tasks in the task list, if zero print no tasks available
+	if len(task_list) == 0 {
+		fmt.Println("[INFO] No tasks available.")
+		return false
+	}
+	return true
 }

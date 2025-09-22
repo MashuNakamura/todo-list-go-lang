@@ -13,7 +13,7 @@ func main() {
 	// Print instruction message
 	for {
 		fmt.Println("========================================")
-		fmt.Println("1. Create Task, 2. Delete Task, 3. Update Task")
+		fmt.Println("1. Create Task, 2. Delete Task, 3. Update Status")
 		fmt.Println("4. View Tasks, 5. Count Tasks, 6. Exit")
 		fmt.Println("========================================")
 
