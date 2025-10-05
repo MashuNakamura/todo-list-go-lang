@@ -9,6 +9,9 @@ import (
 	"todo-list/models"
 )
 
+// Using bufio to get the string from user input (terminal)
+var reader = bufio.NewReader(os.Stdin)
+
 // Create some dummy array of Task struct
 var task_list []models.Task
 
@@ -18,7 +21,8 @@ func CreateTask() {
 	var new_task string
 
 	// Input new task title from user
-	reader := bufio.NewReader(os.Stdin)
+	// Using Short variable declaration operator reader to get the user input (terminal)
+	// reader := bufio.NewReader(os.Stdin)
 	fmt.Print("Enter new task title : ")
 	new_task, err := reader.ReadString('\n')
 
@@ -30,6 +34,7 @@ func CreateTask() {
 
 	// Create new task with incremented ID and default status as false
 	// This struct that going to sended to the task list based the previous models that already created
+	// Using Short variable declaration operator send_task to add new task
 	send_task := models.Task{
 		ID:    len(task_list) + 1,          // ID auto increment
 		Title: strings.TrimSpace(new_task), // Title from user input
@@ -78,10 +83,9 @@ func DeleteTask() {
 			}
 			return
 		}
-
-		// If task ID not found, print error message
-		fmt.Printf("[ERROR] Task ID %d not found\n", delete_id)
 	}
+	// If task ID not found, print error message
+	fmt.Printf("[ERROR] Task ID %d not found\n", delete_id)
 }
 
 // Func to update a task by ID (example mark as done)
